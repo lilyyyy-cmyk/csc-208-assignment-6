@@ -16,7 +16,11 @@ class Registrar:
         student = Student(sid, name)
         self.students[sid] = student
         return student
-
+    
+    def student_exists(self, sid):
+        if sid in self.students:
+            return True
+        return False
 
     def remove_student(self, sid):
         """Remove student and drop them from any courses."""
