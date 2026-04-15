@@ -34,7 +34,7 @@ class Registrar:
         return student
     
     def student_exists(self, sid):
-        if sid in self.students:
+        if self._find_student(sid) is not None:
             return True
         return False
 
