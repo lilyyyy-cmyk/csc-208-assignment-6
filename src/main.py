@@ -26,9 +26,9 @@ def run_experiment(N, registrar):
     def worst_case():
         registrar.student_exists(worst_id)
         
-    best_time = timeit(best_case, number=trials)
-    avg_time = timeit(avg_case, number=trials) 
-    worst_time = timeit(worst_case, number=trials) 
+    best_time = timeit(best_case, number=trials) / trials
+    avg_time = timeit(avg_case, number=trials) / trials
+    worst_time = timeit(worst_case, number=trials) / trials
 
     print(f"N = {N}")
     print(f"best time = {best_time}")
@@ -37,7 +37,17 @@ def run_experiment(N, registrar):
 
     return N, best_time, avg_time, worst_time
 
+def main():
+    for name, cls in [("LIST", RegistrarList), ("DICT", RegistrarDict)]:
+        print(f"\n--- {name} ---")
+        print("N, best_case, average_case, worst_case")
+        for i in range(1000, 1_000_001, 10000):
+            run_experiment(i, cls)
+
 print("LIST")
 print(run_experiment(1000, RegistrarList))
 print("DICT")
 print(run_experiment(1000, RegistrarDict))
+
+if __name__ == "__main__":
+    main()
